@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cqtq5jn520xgy"]
 
-[ext_resource type="Script" uid="uid://crgkqjelgxwud" path="res://button_2.gd" id="1_qtu10"]
-[ext_resource type="Script" uid="uid://dwkgfu4ox83ek" path="res://button_3.gd" id="2_ee4bf"]
-[ext_resource type="Script" uid="uid://ck0hd7dlcirik" path="res://button.gd" id="3_kbped"]
+[ext_resource type="Script" uid="uid://crgkqjelgxwud" path="res://Scripts/button_2.gd" id="1_vh8u0"]
+[ext_resource type="Script" uid="uid://dwkgfu4ox83ek" path="res://Scripts/button_3.gd" id="2_wpaqk"]
+[ext_resource type="Script" uid="uid://ck0hd7dlcirik" path="res://Scripts/button.gd" id="3_btyrf"]
 
 [node name="Menu-2" type="Control" unique_id=125990201]
 layout_mode = 3
@@ -23,14 +23,14 @@ alignment = 1
 [node name="Button2" type="Button" parent="VBoxContainer" unique_id=2101704924]
 layout_mode = 2
 text = "OPÇÃO 1"
-script = ExtResource("1_qtu10")
+script = ExtResource("1_vh8u0")
 
 [node name="Button3" type="Button" parent="VBoxContainer" unique_id=1272861454]
 layout_mode = 2
 text = "OPÇÃO 2"
-script = ExtResource("2_ee4bf")
+script = ExtResource("2_wpaqk")
 
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=1545656951]
 layout_mode = 2
 text = "OPÇÃO 3"
-script = ExtResource("3_kbped")
+script = ExtResource("3_btyrf")

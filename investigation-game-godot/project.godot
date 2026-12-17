@@ -12,7 +12,7 @@ config_version=5
 
 config/name="InvestigationGameGodot"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Scenes/Assets/icon.svg"
 
 [display]
 
