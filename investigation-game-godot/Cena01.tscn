@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://33esool2ggwk"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6fhyq"]
+sky_top_color = Color(6.617978e-08, 0.06348628, 0.22627819, 1)
+sky_horizon_color = Color(0.97369915, 0.27619314, 0, 1)
+sky_curve = 0.034988727
+sky_energy_multiplier = 0.5
+ground_bottom_color = Color(0.10902894, 0.088692866, 0.0658072, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_jq8tk"]
+sky_material = SubResource("ProceduralSkyMaterial_6fhyq")
+
+[sub_resource type="Environment" id="Environment_3xd07"]
+background_mode = 2
+sky = SubResource("Sky_jq8tk")
+
+[node name="Node3D" type="Node3D" unique_id=1534719307]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2083073566]
+environment = SubResource("Environment_3xd07")
