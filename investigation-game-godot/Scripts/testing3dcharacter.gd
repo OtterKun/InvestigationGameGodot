@@ -10,6 +10,9 @@ const SENSITIVITY = 0.005
 #atribui a cabeça e camera, eu nomeei a cena de pov pq no fim do dia é oq ela é, se quiser renomear a vontade
 @onready var head = $pov
 @onready var camera = $pov/povcamera
+@onready var shapecast = $pov/povcamera/ShapeCast3D
+@onready var text = $"../Label3D"
+@onready var interactable = $"../box"
 
 #faz com que o mouse não seja um cursor e seja capturado pelo jogo
 func _ready():
@@ -22,6 +25,20 @@ func _unhandled_input(event):
 		camera.rotate_x(-event.relative.y * SENSITIVITY)
 		#faz com que a camera seja limitada para baixo (-40 graus) e para cima (60 graus) para que n possa dar backflips
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+
+var is_looking_at_interactable := false
+
+func is_shapecast_colliding():
+	is_looking_at_interactable = false
+	for i in shapecast.get_collision_count():
+		if shapecast.get_collider(i) == interactable:
+			is_looking_at_interactable = true
+			break
+	text.visible = is_looking_at_interactable
+
+func interact():
+	if is_looking_at_interactable and Input.is_action_just_pressed("activate"):
+		interactable.interact()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -52,3 +69,5 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 
 	move_and_slide()
+	is_shapecast_colliding()
+	interact()
