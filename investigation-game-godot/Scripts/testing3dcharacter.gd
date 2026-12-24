@@ -25,9 +25,14 @@ func _unhandled_input(event):
 		camera.rotate_x(-event.relative.y * SENSITIVITY)
 		#faz com que a camera seja limitada para baixo (-40 graus) e para cima (60 graus) para que n possa dar backflips
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
-
+		
+#Variavel que define se o player esta olhando para um objeto interagivel
 var is_looking_at_interactable := false
 
+#Função que valida se o shapecast esta engajando com um objeto interagivel.
+#Para resumir essa função primeira coisa que ela faz é definir como falso e fazer um for lopp onde o Index é
+#o get collision count e se o collider (index) for um interactabel ele define a varivael para true e quebra o loop
+#e por ultimo a label informada é definida como o resultado da variavel (se é t ou f)
 func is_shapecast_colliding():
 	is_looking_at_interactable = false
 	for i in shapecast.get_collision_count():
@@ -36,6 +41,7 @@ func is_shapecast_colliding():
 			break
 	text.visible = is_looking_at_interactable
 
+#fiz separado do is_shapecast_colliding pois gerou alguns bugs por motivos além de mim (i might be dumb)
 func interact():
 	if is_looking_at_interactable and Input.is_action_just_pressed("activate"):
 		interactable.interact()
